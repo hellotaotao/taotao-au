@@ -172,7 +172,8 @@ it.each(["en", "zh"] as const)("orders secondary products and keeps Threadline i
   expect(screen.queryByText("AI Ops Canvas")).not.toBeInTheDocument();
   expect(screen.queryByRole("button", {name: /TubeFilter/})).not.toBeInTheDocument();
   const more = screen.getByRole("region", {name: hubCopy[locale].moreTitle});
-  expect(within(more).getAllByRole("link")).toHaveLength(5);
+  expect(within(more).getAllByRole("link")).toHaveLength(6);
+  expect(within(more).getByRole("link", {name: locale === "en" ? /Features & how-to guides/ : /查看功能与使用指南/})).toHaveAttribute("href", `/tubefilter?lang=${locale}`);
   expect(getHubProjects(locale).more.map(p => p.name)).toEqual(["TubeFilter", "BetterSchool", "MathTrainer", "QuotaSwap", "KanaDrill"]);
   expect(within(more).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
     "TubeFilter",

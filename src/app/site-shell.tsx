@@ -8,10 +8,12 @@ export function SiteShell({
   locale,
   page = "home",
   children,
+  currentPath,
 }: {
   locale: Locale;
   page?: "home" | "about" | "archive";
   children: ReactNode;
+  currentPath?: string;
 }) {
   const t = hubCopy[locale];
   const home = `/?lang=${locale}`;
@@ -27,7 +29,7 @@ export function SiteShell({
           <Link href={about} aria-current={page === "about" ? "page" : undefined}>{t.about}</Link>
           <a
             className="language-link"
-            href={`${page === "home" ? "/" : `/${page}`}?lang=${locale === "en" ? "zh" : "en"}`}
+            href={`${currentPath ?? (page === "home" ? "/" : `/${page}`)}?lang=${locale === "en" ? "zh" : "en"}`}
             aria-label={t.language}
             lang={locale === "en" ? "zh" : "en"}
           >

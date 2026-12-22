@@ -28,6 +28,12 @@ describe("search metadata", () => {
       "https://www.taotao.au/about?lang=zh",
       "https://www.taotao.au/archive",
       "https://www.taotao.au/archive?lang=zh",
+      "https://www.taotao.au/tubefilter",
+      "https://www.taotao.au/tubefilter?lang=zh",
+      "https://www.taotao.au/tubefilter/block-youtube-shorts",
+      "https://www.taotao.au/tubefilter/block-youtube-shorts?lang=zh",
+      "https://www.taotao.au/tubefilter/block-facebook-reels",
+      "https://www.taotao.au/tubefilter/block-facebook-reels?lang=zh",
     ]);
   });
 
@@ -36,7 +42,7 @@ describe("search metadata", () => {
   });
 
   it("gives Chinese pages a Chinese title and description", () => {
-    for (const path of ["/", "/about", "/archive"] as const) {
+    for (const path of ["/", "/about", "/archive", "/tubefilter", "/tubefilter/block-youtube-shorts", "/tubefilter/block-facebook-reels"] as const) {
       const zh = pageMetadata(path, "zh");
       expect(zh.title).toMatch(/[\u4e00-\u9fff]/);
       expect(zh.description).toMatch(/[\u4e00-\u9fff]/);

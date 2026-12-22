@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 
 import { resolveLocale, type Locale } from "./i18n";
+import { tubeCopy, type TubePath } from "./tubefilter/content";
 
 export const siteUrl = "https://www.taotao.au";
 
-export type LocalizedPath = "/" | "/about" | "/archive";
+export type LocalizedPath = "/" | "/about" | "/archive" | TubePath;
 
 export type LocaleSearchParams = Promise<{
   language?: string | string[];
@@ -42,7 +43,7 @@ export function localizedAlternates(path: LocalizedPath, locale: Locale): Metada
   };
 }
 
-const pageText: Record<LocalizedPath, Record<Locale, { title: string; description: string }>> = {
+const pageText: Record<Exclude<LocalizedPath, TubePath>, Record<Locale, { title: string; description: string }>> = {
   "/": {
     en: {
       title: "taotao.au | Useful tools. Playful experiments.",
@@ -78,5 +79,6 @@ const pageText: Record<LocalizedPath, Record<Locale, { title: string; descriptio
 };
 
 export function pageMetadata(path: LocalizedPath, locale: Locale): Metadata {
-  return { ...pageText[path][locale], alternates: localizedAlternates(path, locale) };
+  const text = path in tubeCopy ? tubeCopy[path as TubePath][locale] : pageText[path as Exclude<LocalizedPath, TubePath>][locale];
+  return { title: text.title, description: text.description, alternates: localizedAlternates(path, locale) };
 }

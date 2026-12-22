@@ -61,6 +61,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       {new URL(project.href).hostname === "chromewebstore.google.com" ? t.installProduct : `${t.visitProduct} ${project.name}`}
                       <span aria-hidden="true">&#8599;</span>
                     </a>
+                    {project.id === "tubefilter" && <Link className="tube-home-link" href={`/tubefilter?lang=${locale}`}>{locale === "zh" ? "查看功能与使用指南" : "Features & how-to guides"} <span aria-hidden="true">→</span></Link>}
                   </div>
                   <div className="more-product-art" aria-hidden="true">
                     <Image src={`/illustrations/${project.id}.png`} alt="" fill sizes="(max-width: 700px) 86px, (max-width: 1050px) 30vw, 20vw" />

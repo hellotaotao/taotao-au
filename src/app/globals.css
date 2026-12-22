@@ -325,3 +325,45 @@ h2 { font-size: 26px; font-weight: 700; line-height: 1.3; letter-spacing: -.4px;
 @media (max-width: 700px) {
   .site-footer, .footer-links { flex-wrap: wrap; }
 }
+
+/* TubeFilter search pages: keep the portfolio's typography and paper palette. */
+.tube-page { max-width: 1180px; margin: 24px auto 0; }
+.tube-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 36px; padding: clamp(24px, 4vw, 48px); background: #d9f0e5; border-radius: 26px; }
+.tube-brand { display:flex; flex-wrap: wrap; gap:10px; align-items:center; margin-bottom: 22px; }
+.tube-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:12px; background:#fff; color:#188866; }
+.tube-icon svg { width:32px; height:32px; }
+.tube-pill { border:1px solid #18886670; color:#145b45; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+.tube-hero h1 { font-size:clamp(30px,4.3vw,54px); line-height:1.13; letter-spacing:-1.5px; font-weight:800; text-wrap:balance; }
+.tube-hero p { font-size:18px; line-height:1.55; margin-top:18px; }
+.tube-hero .tube-note { font-size:13px; color:#3b6255; margin-top:12px; }
+.tube-install { min-height:48px; font-size:16px; white-space:normal; background:#145c49; }
+.tube-install:hover { background:#0e4c3b; }
+.tube-visual { margin:0; min-width:0; }
+.tube-visual img { width:100%; height:auto; border-radius:16px; box-shadow:0 12px 32px #145c4924; }
+.tube-visual figcaption { font-size:12px; color:#3b6255; margin-top:8px; text-align:center; }
+.tube-section { margin-top:40px; }
+.tube-section h2 { margin-bottom:18px; }
+.tube-features { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; }
+.tube-features article { padding:24px; border:1px solid var(--line); border-radius:18px; background:#fffdf8; }
+.tube-features h3, .tube-faq dt { font-size:18px; font-weight:750; margin-bottom:7px; }
+.tube-features p,.tube-faq dd,.tube-steps li { line-height:1.65; font-size:16px; color:#414957; }
+.tube-steps { background:#fff0b7; padding:28px; border-radius:20px; }
+.tube-steps ol { list-style:decimal; padding-left:25px; }
+.tube-steps li + li { margin-top:12px; }
+.tube-faq { margin:0; }
+.tube-faq > div { padding:16px 0; border-bottom:1px solid var(--line); }
+.tube-faq dd { margin:0; }
+.tube-related { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.tube-related a { display:flex; justify-content:space-between; gap:16px; background:#dcedff; padding:18px; border-radius:12px; font-weight:700; line-height:1.4; }
+.tube-related a:hover,.tube-home-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.tube-home-link { display:inline-block; font-size:12px; margin-top:10px; font-weight:700; line-height:1.4; }
+@media (max-width:880px) { .tube-hero { grid-template-columns:1fr; gap:24px; } }
+@media (max-width:580px) {
+  .tube-page { margin-top:12px; }
+  .tube-hero { padding:22px; }
+  .tube-hero h1 { font-size:34px; }
+  .tube-hero p { font-size:16px; }
+  .tube-features,.tube-related { grid-template-columns:1fr; }
+  .tube-section { margin-top:30px; }
+  .tube-steps { padding:22px; }
+}

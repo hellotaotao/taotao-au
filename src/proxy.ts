@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     resolvedLocaleHeader,
     resolveLocale({
       languageParam,
-      acceptLanguage: request.headers.get("accept-language"),
+      acceptLanguage: request.nextUrl.pathname.startsWith("/tubefilter") ? null : request.headers.get("accept-language"),
     }),
   );
 
@@ -24,5 +24,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/about", "/archive"],
+  matcher: ["/", "/about", "/archive", "/tubefilter/:path*"],
 };

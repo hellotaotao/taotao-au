@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { localizedLanguages, localizedUrl, type LocalizedPath } from "./seo";
 
-const paths: LocalizedPath[] = ["/", "/about", "/archive"];
+import { tubePaths } from "./tubefilter/content";
+
+const paths: LocalizedPath[] = ["/", "/about", "/archive", ...tubePaths];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>
